@@ -1,0 +1,12 @@
+node_modules
+dist
+graphify-out
+*.local
+.DS_Store
+.proto/cache
+# réglages Claude Code propres à ce poste
+.claude/settings.local.json
+# secrets et journaux éventuels
+.env
+.env.*
+*.log

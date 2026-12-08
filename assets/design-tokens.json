@@ -1,0 +1,100 @@
+{
+  "$comment": "Miroir documentaire du bloc @theme de src/index.css, qui reste la source de vérité. Direction A (design-system/yankee-burger/MASTER.md).",
+  "primitive": {
+    "color": {
+      "navy": { "$value": "#0F1A3C" },
+      "navy-2": { "$value": "#18265A" },
+      "navy-3": { "$value": "#2A3A74" },
+      "cream": { "$value": "#F7F0E4" },
+      "cream-2": { "$value": "#EFE4D1" },
+      "cream-muted": { "$value": "#B7BCCF" },
+      "white": { "$value": "#FFFFFF" },
+      "red": { "$value": "#E3262E" },
+      "red-600": { "$value": "#C32128" },
+      "mustard": { "$value": "#F4B740" },
+      "mustard-ink": { "$value": "#7A5200" },
+      "ink": { "$value": "#14141A" },
+      "ink-2": { "$value": "#585657" },
+      "ink-3": { "$value": "#66625F" },
+      "line": { "$value": "#E3DCD2" },
+      "tier-rookie": { "$value": "#9AA3BD" },
+      "success": { "$value": "#1FA855" },
+      "success-ink": { "$value": "#11693A" },
+      "warning": { "$value": "#F26B1D" },
+      "warning-ink": { "$value": "#9C420B" },
+      "danger": { "$value": "#E5484D" },
+      "danger-ink": { "$value": "#B4232A" },
+      "info": { "$value": "#2F80ED" },
+      "info-ink": { "$value": "#1B5BB5" }
+    },
+    "fontFamily": {
+      "sans": { "$value": "DM Sans Variable" },
+      "display": { "$value": "Anton" },
+      "script": { "$value": "Caveat" }
+    },
+    "fontSize": {
+      "title": { "$value": "1.75rem" },
+      "display-xs": { "$value": "2.5rem" },
+      "display-sm": { "$value": "4rem" },
+      "display-md": { "$value": "6rem" },
+      "display-lg": { "$value": "8rem" },
+      "display-bg": { "$value": "13.5rem" },
+      "kds-call": { "$value": "5.125rem" },
+      "kds-line": { "$value": "1.375rem" },
+      "kds-mod": { "$value": "1.3125rem" }
+    },
+    "motion": {
+      "duration-press": { "$value": "120ms" },
+      "duration-ui": { "$value": "200ms" },
+      "duration-sheet": { "$value": "400ms" },
+      "stagger-layer": { "$value": "60ms" },
+      "ease-enter": { "$value": "cubic-bezier(0.23, 1, 0.32, 1)" },
+      "ease-drawer": { "$value": "cubic-bezier(0.32, 0.72, 0, 1)" }
+    }
+  },
+  "semantic": {
+    "background": { "$value": "{primitive.color.cream}" },
+    "foreground": { "$value": "{primitive.color.ink}" },
+    "card": { "$value": "{primitive.color.white}" },
+    "on-card": { "$value": "{primitive.color.ink}" },
+    "surface-dark": { "$value": "{primitive.color.navy}" },
+    "on-surface-dark": { "$value": "{primitive.color.cream}" },
+    "muted-on-dark": { "$value": "{primitive.color.cream-muted}" },
+    "muted": { "$value": "{primitive.color.ink-2}" },
+    "border": { "$value": "{primitive.color.line}" },
+    "primary": { "$value": "{primitive.color.red}" },
+    "on-primary": { "$value": "{primitive.color.white}" },
+    "primary-text": { "$value": "{primitive.color.red-600}" },
+    "accent": { "$value": "{primitive.color.mustard}" },
+    "on-accent": { "$value": "{primitive.color.navy}" },
+    "accent-text": { "$value": "{primitive.color.mustard-ink}" },
+    "ring": { "$value": "{primitive.color.red}" }
+  },
+  "component": {
+    "client": {
+      "radius": { "sm": { "$value": "12px" }, "md": { "$value": "22px" }, "lg": { "$value": "36px" } },
+      "shadow": {
+        "float": { "$value": "0 20px 44px -18px rgb(15 26 60 / 0.45)" },
+        "sticker": { "$value": "0 6px 14px -6px rgb(15 26 60 / 0.4)" },
+        "cta": { "$value": "0 10px 24px -10px rgb(227 38 46 / 0.8)" }
+      },
+      "bar-height": { "$value": "4.5rem" },
+      "touch-target": { "$value": "2.75rem" }
+    },
+    "kds": {
+      "radius": { "sm": { "$value": "6px" }, "md": { "$value": "12px" } },
+      "shadow": {
+        "alert": { "$value": "0 0 0 4px {primitive.color.red}" },
+        "new": { "$value": "0 0 0 4px {primitive.color.mustard}" }
+      },
+      "action-height": { "$value": "3.25rem" }
+    },
+    "admin": {
+      "radius": { "sm": { "$value": "6px" }, "md": { "$value": "10px" } },
+      "shadow": {
+        "base": { "$value": "0 1px 2px rgb(15 26 60 / 0.08)" },
+        "pop": { "$value": "0 8px 24px -12px rgb(15 26 60 / 0.25)" }
+      }
+    }
+  }
+}

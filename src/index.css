@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/anton";
+@import "@fontsource/caveat/700.css";
+
+/*
+  Design tokens de Yankee Burger (voir docs/DESIGN.md), repris de la maquette du site (navy / rouge / moutarde / crème, Anton + DM Sans).
+  Utilisation : bg-bg, bg-surface, text-ink, text-ink-3, border-line, bg-primary,
+  bg-accent, text-success, rounded-card, shadow-soft…
+  Ajouter ici les tokens propres au produit (ex. couleurs de catégories).
+*/
+@theme {
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Titres en capitales condensées (maquette Yankee) : font-display uppercase */
+  --font-display: "Anton", Impact, ui-sans-serif, sans-serif;
+  /* Accent manuscrit (« Un max de ») : font-script, à doser */
+  --font-script: "Caveat", cursive;
+
+  /* Fonds & surfaces */
+  --color-bg: #F7F0E4;
+  --color-surface: #ffffff;
+  --color-surface-2: #EEE7DC;
+  --color-surface-dark: #0F1A3C;
+
+  /* Bleu marine Yankee (fonds sombres, écran cuisine, carte de fidélité) */
+  --color-navy: #0F1A3C;
+  --color-navy-2: #18265A;
+  --color-navy-3: #2A3A74;
+  --color-cream-2: #EFE4D1;
+
+  /* Paliers de fidélité */
+  --color-tier-rookie: #9AA3BD;
+  --color-tier-yankee: #F4B740;
+  --color-tier-legend: #E3262E;
+
+  /* Texte */
+  --color-ink: #14141A;
+  --color-ink-2: #585657;
+  --color-ink-3: #66625F;
+  --color-line: #E3DCD2;
+
+  /* Marque */
+  --color-primary: #E3262E;
+  --color-primary-600: #C32128;
+  --color-primary-100: #FAD8D9;
+  --color-primary-50: #FCEBEC;
+  --color-accent: #F4B740;
+  --color-accent-600: #DCA53A;
+  --color-accent-50: #FDF2DD;
+
+  /* États */
+  --color-success: #1fa855;
+  --color-success-50: #e5f6ec;
+  --color-warning: #f26b1d;
+  --color-warning-50: #fff0e6;
+  --color-danger: #e5484d;
+  --color-danger-50: #fdecec;
+  --color-info: #2f80ed;
+  --color-info-50: #e8f1fd;
+
+  /* Ingrédients (BurgerStack) */
+  --color-bread: #D98E3F;
+  --color-bread-light: #EDB468;
+  --color-patty: #5A3125;
+  --color-patty-dark: #3C1F18;
+  --color-crispy: #E5A23C;
+  --color-crispy-dark: #C4801F;
+  --color-veggie: #7C8B3A;
+  --color-bacon: #A8402F;
+  --color-salad: #6FB544;
+  --color-tomato: #E4473A;
+  --color-onion: #D9B3DC;
+  --color-pickle: #93A93B;
+  --color-mushroom: #BFA183;
+  --color-sauce: #F08A34;
+
+  /* Rayons & ombres */
+  --radius-card: 22px;
+  --radius-phone: 44px;
+  --radius-panel: 28px;
+  --shadow-soft: 0 1px 2px rgb(23 22 28 / 0.04), 0 4px 16px rgb(23 22 28 / 0.05);
+  --shadow-lift: 0 20px 50px -20px rgb(15 26 60 / 0.35);
+  --shadow-cta: 0 10px 24px -10px rgb(227 38 46 / 0.8);
+
+  /* ── Direction A « L'Affiche » (design-system/yankee-burger/MASTER.md) ── */
+
+  /* Crème de marque, pour écrire sur navy (le fond de page reste --color-bg) */
+  --color-cream: #F7F0E4;
+  /* Texte secondaire sur navy et navy-2 */
+  --color-cream-muted: #B7BCCF;
+  /* Variantes foncées : du TEXTE sur fond clair (les couleurs d'état restent des aplats) */
+  --color-success-ink: #11693A;
+  --color-warning-ink: #9C420B;
+  --color-danger-ink: #B4232A;
+  --color-info-ink: #1B5BB5;
+  --color-accent-ink: #7A5200;
+
+  /* Titre d'écran utilitaire (en-tête client) */
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.25;
+
+  /* Téléphone du rôle client : plein écran sous ce seuil, cadre au-dessus */
+  --breakpoint-phone: 30.0625rem;
+  --spacing-phone-fit: calc(100dvh - 1.5rem);
+
+  /* Échelle display : Anton, toujours uppercase. xs 40 · sm 64 · md 96 · lg 128 · bg 216 */
+  --text-display-xs: 2.5rem;
+  --text-display-xs--line-height: 1;
+  --text-display-sm: 4rem;
+  --text-display-sm--line-height: 0.95;
+  --text-display-md: 6rem;
+  --text-display-md--line-height: 0.92;
+  --text-display-lg: 8rem;
+  --text-display-lg--line-height: 0.9;
+  /* Mot de fond coupé aux bords : décor seulement, jamais porteur d'information */
+  --text-display-bg: 13.5rem;
+  --text-display-bg--line-height: 0.9;
+  /* N° d'appel du suivi, bord à bord : suit la largeur du conteneur (classe @container) */
+  --text-call: min(13rem, 56cqw);
+  --text-call--line-height: 0.95;
+
+  /* Cuisine, lecture à distance : n° d'appel 82 · ligne 22 · modification 21 */
+  --text-kds-call: 5.125rem;
+  --text-kds-call--line-height: 0.92;
+  --text-kds-line: 1.375rem;
+  --text-kds-line--line-height: 1.15;
+  --text-kds-mod: 1.3125rem;
+  --text-kds-mod--line-height: 1.25;
+
+  /* Hauteurs : cible tactile 44 · barre d'action client 72 · action cuisine 52 */
+  --spacing-touch: 2.75rem;
+  --spacing-bar: 4.5rem;
+  --spacing-kds-action: 3.25rem;
+
+  /* Rayons par surface. Client : généreux. Cuisine : ticket franc. Gérant : discret. */
+  --radius-client-sm: 12px;
+  --radius-client-md: 22px;
+  --radius-client-lg: 36px;
+  --radius-kds-sm: 6px;
+  --radius-kds-md: 12px;
+  --radius-admin-sm: 6px;
+  --radius-admin-md: 10px;
+
+  /* Ombres par surface. Client : seul ce qui flotte. Cuisine : aucune profondeur, des
+     anneaux d'état. Gérant : un filet d'ombre. */
+  --shadow-client-float: 0 20px 44px -18px rgb(15 26 60 / 0.45);
+  --shadow-client-sticker: 0 6px 14px -6px rgb(15 26 60 / 0.4);
+  --shadow-kds-alert: 0 0 0 4px var(--color-primary);
+  --shadow-kds-new: 0 0 0 4px var(--color-accent);
+  --shadow-admin: 0 1px 2px rgb(15 26 60 / 0.08);
+  --shadow-admin-pop: 0 8px 24px -12px rgb(15 26 60 / 0.25);
+
+  /* Courbes de mouvement : ease-enter, ease-drawer */
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Pulsation rouge autour d'un ticket « J'arrive », sans estomper son contenu */
+  --animate-alert: alert 1.4s ease-out infinite;
+  @keyframes alert {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 80%, transparent); }
+    100% { box-shadow: 0 0 0 12px transparent; }
+  }
+}
+
+/* Durées (hors @theme : Tailwind n'en fait pas d'utilitaires). Usage : duration-(--duration-ui) */
+:root {
+  --duration-press: 120ms;
+  --duration-ui: 200ms;
+  --duration-sheet: 400ms;
+  --stagger-layer: 60ms;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg font-sans text-ink;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* Halo dégradé en haut de page */
+.page-halo {
+  background:
+    radial-gradient(1200px 260px at 50% -80px, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 70%),
+    radial-gradient(600px 200px at 85% -60px, color-mix(in srgb, var(--color-accent) 28%, transparent), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
