@@ -10,21 +10,22 @@ import { PhotoCrop } from "@/components/ProductCard";
 import { tierProgress } from "@/components/StarsCard";
 import { Button } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { Avatar } from "@/components/ui/Avatar";
 import { BestPoster, OtherBest } from "./BestSellers";
 import { PillBar } from "./PillBar";
 import { StatusBanner } from "./StatusBanner";
 import { refusedByValidatedGroup } from "./shared";
 import { CATEGORY_ICONS, ProductArt } from "./visuals";
 
-/** En-tête posé sur l'affiche : prénom et palier à gauche, téléphone du restaurant à droite. */
+/** En-tête posé sur l'affiche : prénom et palier à gauche, téléphone du restaurant puis « Mon compte » à droite. */
 function PosterHeader() {
   const me = useDemo(selectMe);
   const { tier } = tierProgress(me.ordersCount);
   const pushToast = useDemo((s) => s.pushToast);
 
   return (
-    <header className="relative flex items-center justify-between gap-3 px-5 pt-1">
-      <div className="min-w-0">
+    <header className="relative flex items-center gap-2 px-5 pt-1">
+      <div className="min-w-0 flex-1">
         <h1 className="truncate text-base font-bold">Salut {me.firstName}</h1>
         {/* palier et solde restent au premier écran, même quand la pause et un retour en vente repoussent la suite */}
         <Link to="/stars" className="-my-3 flex h-touch w-fit items-center gap-1 text-xs font-bold text-accent">
@@ -39,6 +40,9 @@ function PosterHeader() {
       >
         <Phone className="size-4 text-accent" aria-hidden="true" /> {RESTAURANT.phone}
       </button>
+      <Link to="/compte" aria-label="Mon compte" className="shrink-0 rounded-full transition-transform duration-(--duration-press) focus-visible:outline-accent active:scale-97">
+        <Avatar name={me.name} className="bg-cream text-navy" />
+      </Link>
     </header>
   );
 }

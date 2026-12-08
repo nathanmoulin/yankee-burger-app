@@ -65,7 +65,7 @@ Mot de fond : aplat ton sur ton (pas de contour).
 | Rayons | `rounded-client-sm` 12 · `-md` 22 · `-lg` 36 (feuille) · `rounded-full` (pilules) | `rounded-kds-sm` 6 · `-md` 12 (ticket) | `rounded-admin-sm` 6 · `-md` 10 |
 | Ombres | `shadow-client-float` (feuille, barre), `shadow-client-sticker` (pastille, autocollant), `shadow-cta` | **aucune profondeur** ; anneaux d'état `shadow-kds-alert` (rouge), `shadow-kds-new` (moutarde) | `shadow-admin` ; `shadow-admin-pop` pour menus et modales |
 | Séparation | superposition et aplats | aplats navy / navy-2, bandeau d'état | filets `line` |
-| Hauteurs | cible `h-touch` 44 · barre d'action `h-bar` 72 | action `h-kds-action` 52 | cible 44 |
+| Hauteurs | cible `h-touch` 44 · barre d'action `h-bar` 72 · navigation `h-nav` 56 | action `h-kds-action` 52 | cible 44 |
 
 Une carte posée à plat n'a pas d'ombre. Marges client : 20 à 24 px ; espacements multiples de 4.
 `rounded-card`, `rounded-[var(--radius-panel)]`, `shadow-soft` et `shadow-lift` restent en place pour les écrans actuels ; les remplacer écran par écran lors de la refonte.
@@ -90,6 +90,7 @@ Une carte posée à plat n'a pas d'ombre. Marges client : 20 à 24 px ; espaceme
 | Ruban incliné et pastille prix (G18), **fixes** | Accueil |
 | Chips groupées par filets (G13) | Composer, Carte |
 | Pilule de quantité à côté de la barre d'action (G6) | Composer, Panier |
+| Pilule de navigation navy flottante (icônes seules, disque crème) + bouton Panier rouge détaché | écrans à navigation |
 | Panneau navy encoché + carte « Total » (G9) | Panier, Paiement |
 | Tuiles de catégorie à filet, bande coupée (G8) | Carte, Accueil |
 | Lignes typographiques à filets, nom et prix en Anton (G19) | Carte |
@@ -125,6 +126,7 @@ Une carte posée à plat n'a pas d'ombre. Marges client : 20 à 24 px ; espaceme
 | 2026-12-04 | Aucun token existant renommé |
 | 2026-12-04 | `ink-3` passe de `#918D89` à `#66625F` (validé) ; seule valeur existante modifiée |
 | 2026-12-04 | Les deux burgers non identifiés restent sur les bannières de catégorie, attribués à aucun produit |
+| 2026-12-08 | 4 onglets sans libellé visible ; le bouton Panier remplace la barre « articles · total » ; « Mon compte » passe par l'avatar de l'Accueil |
 
 ## À ne pas faire
 

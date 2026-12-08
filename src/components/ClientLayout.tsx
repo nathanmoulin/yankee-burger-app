@@ -3,12 +3,10 @@ import { productById } from "@/data/menu";
 import { useDemo } from "@/store/demo-store";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { ClientTabBar } from "@/components/ClientTabBar";
-import { CartBar } from "@/components/CartBar";
 import { ToastHost } from "@/components/ui/ToastHost";
 
-/** Écrans avec onglets ; les écrans du tunnel (produit → paiement) les masquent. */
+/** Écrans avec la barre de navigation ; ceux du tunnel (produit → paiement) la masquent. */
 const WITH_TABS = ["/", "/carte", "/tournee", "/stars", "/compte"];
-const WITH_CART = ["/", "/carte", "/stars", "/compte"];
 
 export function ClientLayout() {
   const { pathname } = useLocation();
@@ -25,7 +23,6 @@ export function ClientLayout() {
       <main key={pathname} className="min-h-0 flex-1">
         <Outlet />
       </main>
-      {WITH_CART.includes(pathname) && <CartBar />}
       {tabs && <ClientTabBar />}
       <ToastHost className="absolute inset-x-3 top-12" />
     </PhoneFrame>

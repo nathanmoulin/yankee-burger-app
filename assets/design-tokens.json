@@ -79,7 +79,10 @@
         "cta": { "$value": "0 10px 24px -10px rgb(227 38 46 / 0.8)" }
       },
       "bar-height": { "$value": "4.5rem" },
-      "touch-target": { "$value": "2.75rem" }
+      "touch-target": { "$value": "2.75rem" },
+      "nav-height": { "$value": "3.5rem" },
+      "nav-margin-x": { "$value": "1rem" },
+      "nav-margin-bottom": { "$value": "0.75rem" }
     },
     "kds": {
       "radius": { "sm": { "$value": "6px" }, "md": { "$value": "12px" } },

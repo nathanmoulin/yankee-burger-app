@@ -1,37 +1,91 @@
-import { NavLink } from "react-router-dom";
-import { Home, Star, User, Users, UtensilsCrossed } from "lucide-react";
-import { useDemo } from "@/store/demo-store";
-import { cn } from "@/lib/utils";
+import { Link, NavLink } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
+import { Home, ShoppingBag, Star, Users, UtensilsCrossed } from "lucide-react";
+import { cartTotal, useDemo } from "@/store/demo-store";
+import { cn, fmtEuro } from "@/lib/utils";
+import { itemCount, itemsLabel } from "@/lib/order";
 
 const TABS = [
   { to: "/", label: "Accueil", icon: Home },
   { to: "/carte", label: "Carte", icon: UtensilsCrossed },
   { to: "/tournee", label: "Tournée", icon: Users },
   { to: "/stars", label: "Stars", icon: Star },
-  { to: "/compte", label: "Compte", icon: User },
 ];
 
+/** Cible tactile sans éclair gris ni sélection à l'appui long. */
+const TAP = "cursor-pointer touch-manipulation select-none rounded-full transition-transform duration-(--duration-press) [-webkit-tap-highlight-color:transparent] active:scale-97";
+
+/**
+ * Navigation du client : pilule navy flottante (icônes seules) et bouton Panier détaché.
+ * Elle occupe sa place dans la colonne du téléphone : le contenu ne passe jamais dessous.
+ * « Mon compte » s'ouvre par l'avatar de l'Accueil.
+ */
 export function ClientTabBar() {
+  const reduced = useReducedMotion();
+  const cart = useDemo((s) => s.cart);
   const groupSize = useDemo((s) => s.group?.members.length ?? 0);
   const celebrating = useDemo((s) => s.celebration !== null);
+  const count = itemCount(cart);
 
   return (
-    <nav aria-label="Navigation" className="flex shrink-0 border-t border-line bg-surface px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-1.5">
-      {TABS.map(({ to, label, icon: Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={to === "/"}
-          className={({ isActive }) => cn("relative flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1 text-[11px] font-bold", isActive ? "text-primary" : "text-ink-3")}
-        >
-          <Icon className="size-5" />
-          {label}
-          {to === "/tournee" && groupSize > 0 && (
-            <span className="absolute right-3 top-0 grid size-4 place-items-center rounded-full bg-primary text-[10px] text-surface">{groupSize}</span>
-          )}
-          {to === "/stars" && celebrating && <span className="absolute right-5 top-0 size-2.5 rounded-full bg-accent motion-safe:animate-ping" />}
-        </NavLink>
-      ))}
+    <nav aria-label="Navigation" className="flex shrink-0 items-center gap-3 px-nav-x pb-[max(env(safe-area-inset-bottom),var(--spacing-nav-b))] pt-1">
+      <ul className="flex h-nav min-w-0 flex-1 items-center rounded-full bg-navy px-1.5 shadow-client-float">
+        {TABS.map(({ to, label, icon: Icon }) => {
+          const group = to === "/tournee" && groupSize > 0;
+          const party = to === "/stars" && celebrating;
+          const name = group ? `${label}, ${groupSize} personne${groupSize > 1 ? "s" : ""}` : party ? `${label}, nouvelles étoiles` : label;
+          return (
+            <li key={to} className="flex h-full flex-1">
+              <NavLink to={to} end={to === "/"} aria-label={name} title={label} className={cn(TAP, "grid h-full w-full place-items-center focus-visible:-outline-offset-4 focus-visible:outline-accent")}>
+                {({ isActive }) => (
+                  <span className="relative grid size-touch place-items-center">
+                    {isActive && (
+                      // le disque glisse d'un onglet à l'autre ; en mouvement réduit, il apparaît en fondu
+                      <motion.span
+                        aria-hidden="true"
+                        layoutId={reduced ? undefined : "nav-disc"}
+                        initial={reduced ? { opacity: 0 } : false}
+                        animate={{ opacity: 1 }}
+                        transition={reduced ? { duration: 0.15 } : { type: "spring", duration: 0.3, bounce: 0.15 }}
+                        className="absolute inset-0 rounded-full bg-cream"
+                      />
+                    )}
+                    <Icon aria-hidden="true" className={cn("relative size-6 transition-colors duration-(--duration-ui)", isActive ? "text-navy" : "text-cream-muted")} />
+                    {group && (
+                      <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-accent text-xs font-bold text-navy ring-2 ring-navy">
+                        {groupSize}
+                      </span>
+                    )}
+                    {party && <span aria-hidden="true" className="absolute right-1 top-1 size-2.5 rounded-full bg-accent motion-safe:animate-ping" />}
+                  </span>
+                )}
+              </NavLink>
+            </li>
+          );
+        })}
+      </ul>
+
+      <Link
+        to="/panier"
+        aria-label={count ? `Panier, ${itemsLabel(count)} · ${fmtEuro(cartTotal(cart))}` : "Panier, vide"}
+        title="Panier"
+        className={cn(TAP, "relative grid size-nav shrink-0 place-items-center bg-primary text-surface shadow-cta")}
+      >
+        <ShoppingBag aria-hidden="true" className="size-6" />
+        {count > 0 && (
+          // la pastille rebondit à chaque article ajouté
+          <motion.span
+            key={count}
+            aria-hidden="true"
+            initial={reduced ? false : { scale: 0.6 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", duration: 0.3, bounce: 0.3 }}
+            className="absolute -right-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full bg-accent px-1 text-xs font-bold tabular-nums text-navy ring-2 ring-bg"
+          >
+            {count}
+          </motion.span>
+        )}
+      </Link>
     </nav>
   );
 }
