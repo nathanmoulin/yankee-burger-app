@@ -82,7 +82,9 @@
       "touch-target": { "$value": "2.75rem" },
       "nav-height": { "$value": "3.5rem" },
       "nav-margin-x": { "$value": "1rem" },
-      "nav-margin-bottom": { "$value": "0.75rem" }
+      "nav-margin-bottom": { "$value": "0.75rem" },
+      "nav-margin-top": { "$value": "0.25rem" },
+      "nav-fade": { "$value": "3rem" }
     },
     "kds": {
       "radius": { "sm": { "$value": "6px" }, "md": { "$value": "12px" } },

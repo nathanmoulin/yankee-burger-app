@@ -136,6 +136,9 @@
   --spacing-nav: 3.5rem;
   --spacing-nav-x: 1rem;
   --spacing-nav-b: 0.75rem;
+  --spacing-nav-t: 0.25rem;
+  /* Hauteur du fondu au-dessus de la barre */
+  --spacing-nav-fade: 3rem;
 
   /* Rayons par surface. Client : généreux. Cuisine : ticket franc. Gérant : discret. */
   --radius-client-sm: 12px;
@@ -194,6 +197,29 @@
     outline-offset: 2px;
     border-radius: 8px;
   }
+}
+
+/* Écran à barre flottante : la place qu'elle occupe en bas, safe-area comprise, et les réglages du fondu.
+   Un écran à fond sombre poserait --nav-fade-color: var(--color-navy). */
+.under-nav {
+  --nav-space: calc(var(--spacing-nav-t) + var(--spacing-nav) + max(env(safe-area-inset-bottom), var(--spacing-nav-b)));
+  --nav-fade-color: var(--color-bg);
+  --nav-fade-mid: 55%;
+}
+
+/* Fondu sous la barre : transparent en haut, plein au bord bas. Le contenu défile dessous. */
+.nav-fade {
+  height: calc(var(--nav-space) + var(--footer-space, 0px) + var(--spacing-nav-fade));
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--nav-fade-color) var(--nav-fade-mid), transparent) var(--spacing-nav-fade),
+    var(--nav-fade-color)
+  );
+}
+/* avec un bouton d'écran posé sur le fondu, on masque plus tôt pour qu'aucun texte ne le frôle */
+.nav-fade-footer {
+  --nav-fade-mid: 90%;
 }
 
 /* Halo dégradé en haut de page */

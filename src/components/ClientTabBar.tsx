@@ -17,7 +17,8 @@ const TAP = "cursor-pointer touch-manipulation select-none rounded-full transiti
 
 /**
  * Navigation du client : pilule navy flottante (icônes seules) et bouton Panier détaché.
- * Elle occupe sa place dans la colonne du téléphone : le contenu ne passe jamais dessous.
+ * Elle flotte sur l'écran : le contenu défile dessous (fondu et réserve dans ClientScreen).
+ * Hors de la pilule et du bouton, elle ne capte aucun toucher.
  * « Mon compte » s'ouvre par l'avatar de l'Accueil.
  */
 export function ClientTabBar() {
@@ -28,8 +29,8 @@ export function ClientTabBar() {
   const count = itemCount(cart);
 
   return (
-    <nav aria-label="Navigation" className="flex shrink-0 items-center gap-3 px-nav-x pb-[max(env(safe-area-inset-bottom),var(--spacing-nav-b))] pt-1">
-      <ul className="flex h-nav min-w-0 flex-1 items-center rounded-full bg-navy px-1.5 shadow-client-float">
+    <nav aria-label="Navigation" className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex items-center gap-3 px-nav-x pb-[max(env(safe-area-inset-bottom),var(--spacing-nav-b))] pt-nav-t">
+      <ul className="pointer-events-auto flex h-nav min-w-0 flex-1 items-center rounded-full bg-navy px-1.5 shadow-client-float">
         {TABS.map(({ to, label, icon: Icon }) => {
           const group = to === "/tournee" && groupSize > 0;
           const party = to === "/stars" && celebrating;
@@ -69,7 +70,7 @@ export function ClientTabBar() {
         to="/panier"
         aria-label={count ? `Panier, ${itemsLabel(count)} · ${fmtEuro(cartTotal(cart))}` : "Panier, vide"}
         title="Panier"
-        className={cn(TAP, "relative grid size-nav shrink-0 place-items-center bg-primary text-surface shadow-cta")}
+        className={cn(TAP, "pointer-events-auto relative grid size-nav shrink-0 place-items-center bg-primary text-surface shadow-cta")}
       >
         <ShoppingBag aria-hidden="true" className="size-6" />
         {count > 0 && (

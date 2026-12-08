@@ -90,7 +90,7 @@ Une carte posée à plat n'a pas d'ombre. Marges client : 20 à 24 px ; espaceme
 | Ruban incliné et pastille prix (G18), **fixes** | Accueil |
 | Chips groupées par filets (G13) | Composer, Carte |
 | Pilule de quantité à côté de la barre d'action (G6) | Composer, Panier |
-| Pilule de navigation navy flottante (icônes seules, disque crème) + bouton Panier rouge détaché | écrans à navigation |
+| Pilule de navigation navy flottante (icônes seules, disque crème) + bouton Panier rouge détaché, posés sur un fondu du fond : le contenu défile dessous | écrans à navigation |
 | Panneau navy encoché + carte « Total » (G9) | Panier, Paiement |
 | Tuiles de catégorie à filet, bande coupée (G8) | Carte, Accueil |
 | Lignes typographiques à filets, nom et prix en Anton (G19) | Carte |

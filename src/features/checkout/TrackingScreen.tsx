@@ -26,7 +26,7 @@ export default function TrackingScreen() {
   if (!order) {
     // NotFound occupe la hauteur de la fenêtre : on le ramène à celle du téléphone
     return (
-      <div className="h-full overflow-y-auto [&>main]:min-h-full">
+      <div className="h-full overflow-y-auto pb-(--nav-space) [&>main]:min-h-full">
         <NotFound />
       </div>
     );

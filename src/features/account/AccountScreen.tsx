@@ -24,7 +24,7 @@ export default function AccountScreen() {
   const simulated = (body: string) => pushToast({ tone: "info", title: "Simulé dans la démo", body });
 
   return (
-    <ClientScreen bodyClassName="px-0 pb-0">
+    <ClientScreen bodyClassName="px-0">
       {/* en-tête navy à vague (G10) : le prénom en affiche */}
       <header className="bg-navy px-5 pt-1 text-cream">
         <h1>
