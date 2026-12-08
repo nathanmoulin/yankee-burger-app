@@ -1,6 +1,6 @@
 # Yankee Burger · l'app — contexte pour Claude Code
 
-Yankee Burger : Un max de goût. Zéro file. Prototype de démonstration **100 % mocké** (aucun backend, aucun réseau), à présenter en localhost au patron du restaurant (Nanterre Préfecture). App mobile de commande en direct : composer son burger, créneau de retrait garanti, « J'arrive », La Tournée (commande de groupe), Yankee Stars, plus le portail du restaurant : écran cuisine, pilotage du rush, tableau de bord. Rôles : `client` (Inès Haddad), `cuisine` (Samir), `gerant` (Karim). Démo : 10 min, 20 étapes (`docs/DEMO-SCRIPT.md`). Horloge figée : mardi 8 décembre 2026, 12:20.
+Yankee Burger : Un max de goût. Zéro file. Prototype de démonstration **100 % mocké** (aucun backend, aucun réseau), à présenter en localhost au patron du restaurant (Nanterre Préfecture). App mobile de commande en direct : composer son burger, créneau de retrait garanti, « J'arrive », La Tournée (commande de groupe), Yankee Stars, plus le portail du restaurant : écran cuisine, pilotage du rush, tableau de bord. Rôles : `client` (Inès Haddad), `cuisine` (Cuisine), `gerant` (Gérant). Démo : 10 min, 20 étapes (`docs/DEMO-SCRIPT.md`). Horloge figée : mardi 8 décembre 2026, 12:20.
 
 ## Commandes
 - `npm run dev` : serveur local (http://localhost:5173)

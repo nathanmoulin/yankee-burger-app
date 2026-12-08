@@ -15,7 +15,7 @@ const STAGES: { status: OrderStatus; label: string }[] = [
   { status: "prete", label: "Prêtes" },
 ];
 
-/** Charge cuisine en direct, lue dans les mêmes commandes que l'écran de Samir. */
+/** Charge cuisine en direct, lue dans les mêmes commandes que l'écran cuisine. */
 export function KitchenLoad({ orders, slots, clock }: { orders: Order[]; slots: Slot[]; clock: string }) {
   const active = orders.filter((o) => o.status === "a_lancer" || o.status === "en_preparation");
   const late = active.filter((o) => lateMinutes(o, slots.find((s) => s.id === o.slotId), clock) > 0);

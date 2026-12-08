@@ -7,7 +7,7 @@ const FLASH_MS = 6000;
 const seen = new Set(ORDERS.map((o) => o.id));
 
 /**
- * Renvoie les commandes jamais affichées sur l'écran cuisine, même passées pendant que Samir
+ * Renvoie les commandes jamais affichées sur l'écran cuisine, même passées pendant que l'équipe
  * n'était pas à l'écran. Elles sont marquées vues après le flash.
  */
 export function useFreshOrders(ids: string[]) {

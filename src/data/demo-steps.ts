@@ -30,7 +30,7 @@ export const DEMO_ACTS: DemoAct[] = [
     ],
   },
   {
-    title: "Acte 2 · Samir, au passe",
+    title: "Acte 2 · La cuisine, au passe",
     steps: [
       { role: "cuisine", to: "/cuisine", action: "Découvrir l'écran cuisine", expected: "Y-52 programmée · Y-44 en retard +5 min" },
       { role: "client", to: "/suivi/:commande", action: "Inès appuie sur « J'arrive »", expected: "La cuisine lance la commande" },
@@ -39,7 +39,7 @@ export const DEMO_ACTS: DemoAct[] = [
     ],
   },
   {
-    title: "Acte 3 · Karim pilote",
+    title: "Acte 3 · Le gérant pilote",
     steps: [
       { role: "gerant", to: "/gerant", action: "Lire le tableau de bord", expected: "Commissions économisées · pic de 12:30 lissé" },
       { role: "gerant", to: "/gerant/rush", action: "« Pause +30 min », 13:15 à 10 places", expected: "Pause jusqu'à 12:50 · 3/10" },
@@ -50,7 +50,7 @@ export const DEMO_ACTS: DemoAct[] = [
     title: "Final · le « wow »",
     steps: [
       { role: "client", to: "/suivi/:commande", action: "Retour chez Inès", expected: "« Hot and ready » : montre Y-52" },
-      { role: "cuisine", to: "/cuisine/comptoir", action: "Samir touche « Remis » sur Y-52", expected: "Y-52 quitte la liste" },
+      { role: "cuisine", to: "/cuisine/comptoir", action: "L'équipe touche « Remis » sur Y-52", expected: "Y-52 quitte la liste" },
       { role: "client", to: "/stars", action: "Ouvrir les Yankee Stars", expected: "58 → 111 ★ · Rookie → Yankee" },
       { role: "client", to: "/", action: "Revenir à l'accueil", expected: "Pause, retrait 13:00, Chicken Club de retour" },
     ],

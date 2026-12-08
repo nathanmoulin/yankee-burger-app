@@ -234,8 +234,8 @@ await step(9, "Suivi", async () => {
 });
 
 const col = (name) => text(`section[aria-label="${name}"]`);
-await step(10, "Samir : écran cuisine", async () => {
-  await asRole("Samir");
+await step(10, "Cuisine : écran cuisine", async () => {
+  await asRole("Cuisine");
   expect("route /cuisine", (await path_()) === "/cuisine", await path_());
   expect("4 colonnes", await ev(`['Programmées','À lancer','En préparation','Prêtes'].every(n=>document.querySelector('section[aria-label="'+n+'"]'))`));
   const p = await col("Programmées");
@@ -258,8 +258,8 @@ await step(11, "Inès : « J'arrive »", async () => {
   expect("frise « En cuisine »", has(t, "en cuisine : on la lance"), t);
 });
 
-await step(12, "Samir : Y-52 en tête", async () => {
-  await asRole("Samir");
+await step(12, "Cuisine : Y-52 en tête", async () => {
+  await asRole("Cuisine");
   const first = await ev(`(()=>{const li=document.querySelector('section[aria-label="À lancer"] li');if(!li)return null;const els=[li,...li.querySelectorAll('*')];return{t:li.innerText,anim:els.map(e=>getComputedStyle(e).animationName).filter(a=>a!=='none').join()}})()`);
   expect("Y-52 en tête de « À lancer »", first && first.t.includes("Y-52"), first?.t);
   expect("pulsation rouge", /alert/.test(first?.anim || ""), first?.anim);
@@ -284,8 +284,8 @@ await step(13, "Lancer puis Prête", async () => {
   expect("notification envoyée à Inès", s.notifications.some((n) => n.audience === "client" && n.title.includes("Y-52")), "aucune");
 });
 
-await step(14, "Karim : tableau de bord", async () => {
-  await asRole("Karim");
+await step(14, "Gérant : tableau de bord", async () => {
+  await asRole("Gérant");
   await sleep(900);
   const t = await text();
   expect("route /gerant", (await path_()) === "/gerant", await path_());
@@ -339,8 +339,8 @@ await step(17, "Inès : « Hot and ready »", async () => {
   expect("bandeau pause sur l'accueil", /pause · prochain retrait \d\d:\d\d/.test(home), home);
 });
 
-await step(18, "Samir : « Remis »", async () => {
-  await asRole("Samir");
+await step(18, "Cuisine : « Remis »", async () => {
+  await asRole("Cuisine");
   if ((await path_()) !== "/cuisine/comptoir") await click({ css: "button", starts: "Comptoir ·" }, 1200);
   expect("route /cuisine/comptoir", (await path_()) === "/cuisine/comptoir", await path_());
   await shot("s18a");

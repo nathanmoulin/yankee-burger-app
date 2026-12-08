@@ -12,6 +12,6 @@ export type Role = (typeof ROLES)[number];
 
 export const ROLE_LABELS: Record<Role, string> = {
   "client": "Inès Haddad",
-  "cuisine": "Samir",
-  "gerant": "Karim",
+  "cuisine": "Cuisine",
+  "gerant": "Gérant",
 };

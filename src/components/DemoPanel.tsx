@@ -10,7 +10,7 @@ import { ROLE_HOME, ROUTE_PATTERNS, roleOfPath } from "@/lib/routes";
 import { cn, fmtTime } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 
-const ROLE_HINTS: Record<Role, string> = { client: "Cliente", cuisine: "Cuisine", gerant: "Gérant" };
+const ROLE_HINTS: Record<Role, string> = { client: "Cliente", cuisine: "Au passe", gerant: "Pilotage" };
 
 /** Dernier écran vu par rôle : en revenant chez Inès, on retrouve par exemple son suivi. */
 const lastPath: Partial<Record<Role, string>> = {};

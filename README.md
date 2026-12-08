@@ -22,7 +22,7 @@ claude
 
 ## Jouer la démo
 1. Ouvrir http://localhost:5173, fenêtre 1440 px, zoom 100 %.
-2. Appuyer sur **D** (ou « ▶ Démo ») : changer de rôle (Inès, Samir, Karim), suivre les étapes, **Réinitialiser**.
+2. Appuyer sur **D** (ou « ▶ Démo ») : changer de rôle (Inès, Cuisine, Gérant), suivre les étapes, **Réinitialiser**.
 3. Script détaillé : `docs/DEMO-SCRIPT.md` (20 étapes, ≈ 10 min).
 
 Rejeu automatique des 20 étapes : avec `npm run dev` lancé, exécuter `npm run replay` dans un second terminal (Node 22+ et Chrome installés).

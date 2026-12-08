@@ -75,7 +75,7 @@ export function StaffShell({ role }: { role: "cuisine" | "gerant" }) {
             <div className="min-w-0">
               <p className="truncate text-sm">
                 <span className="font-bold">{ROLE_LABELS[role]}</span>
-                <span className="opacity-60"> · {kitchen ? "au passe" : "gérant"}</span>
+                <span className="opacity-60"> · {kitchen ? "au passe" : "pilotage"}</span>
               </p>
               <p className="text-xs opacity-60">{DEMO_NOTICE}</p>
             </div>
