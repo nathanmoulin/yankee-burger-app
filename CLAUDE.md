@@ -8,7 +8,7 @@ Yankee Burger : Un max de goût. Zéro file. Prototype de démonstration **100 %
 - Plugin `proto` (si installé) : `/proto:next`, `/proto:build`, `/proto:journey`, `/proto:polish`
 
 ## À lire d'abord
-`docs/PRODUCT.md` → `docs/SPEC.md` → `docs/DESIGN.md` → `docs/DEMO-SCRIPT.md` → `docs/BUILD-PLAN.md`
+`REPRISE.md` (guide de reprise : état, décisions, vérifications, règles git) → `docs/PRODUCT.md` → `docs/SPEC.md` → `docs/DESIGN.md` → `docs/DEMO-SCRIPT.md` → `docs/BUILD-PLAN.md`
 
 ## Structure
 `src/data/` données mockées (menu, customers, loyalty, orders, stats, meta) · `src/store/demo-store.ts` état unique persisté, **actions déjà écrites** · `src/components/ui/` composants partagés · `src/components/` composants métier (PhoneFrame, BurgerStack…) · `src/features/<domaine>/` écrans.

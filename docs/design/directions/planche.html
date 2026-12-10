@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Yankee Burger · planche des deux directions (maquette statique)</title>
+<style>
+/* Maquette de direction : dessin statique, hors du code de l'app. Couleurs = tokens de src/index.css. */
+@font-face{font-family:Anton;src:url(../../../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:DMS;font-weight:100 900;src:url(../../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(../../../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+:root{--navy:#0F1A3C;--navy2:#18265A;--navy3:#2A3A74;--red:#E3262E;--red6:#C32128;--mus:#F4B740;--cream:#F7F0E4;--cream2:#EFE4D1;--ink:#14141A;--ink2:#585657;--line:#E3DCD2;--white:#fff;--green:#1fa855;--orange:#f26b1d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cfc8bc;font-family:DMS,sans-serif;color:var(--ink);padding:40px;width:1520px}
+h2.board{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:44px;margin-bottom:6px;color:var(--navy)}
+p.sub{margin-bottom:24px;font-size:18px;color:var(--navy)}
+.cap{font-weight:700;font-size:15px;margin:0 0 10px;color:var(--navy)}
+.row{display:flex;gap:40px;margin-bottom:36px;align-items:flex-start}
+.phone{width:390px;height:844px;position:relative;overflow:hidden;background:var(--cream);border-radius:34px}
+.kit{width:1440px;height:900px;position:relative;overflow:hidden;background:var(--navy);color:var(--cream);border-radius:14px}
+.a{position:absolute}
+.d{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:.95}
+.s{font-family:Caveat;font-weight:700}
+.status{position:absolute;left:0;right:0;top:0;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:700;font-size:14px;z-index:9}
+.status i{display:block;width:62px;height:11px;border-radius:3px;background:currentColor;opacity:.9}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;justify-content:space-around;align-items:center;background:var(--white);border-top:1px solid var(--line);font-size:11px;font-weight:700;color:var(--ink2);z-index:30}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:5px}
+.tabs span::before{content:"";width:20px;height:20px;border-radius:6px;border:2px solid currentColor}
+.tabs .on{color:var(--navy)}.tabs .on::before{background:var(--navy)}
+svg{display:block;overflow:visible}
+.bread{fill:#D98E3F}.breadl{fill:#EDB468}.breads{stroke:#EDB468}.patty{fill:#5A3125}.pattyd{fill:#3C1F18}.crispy{fill:#E5A23C}.cheese{fill:#F4B740}
+.baconS{stroke:#A8402F}.baconL{stroke:#FAD8D9}.salad{fill:#6FB544}.tomato{fill:#E4473A}.tomS{stroke:#FAD8D9}.onion{stroke:#D9B3DC}.ringS{stroke:#E5A23C}.sauce{stroke:#F08A34}.seed{fill:#EFE4D1}.veg{fill:#7C8B3A}
+.chev{letter-spacing:-.04em}
+.chev b{font-weight:400}.chev b:nth-child(2){opacity:.6}.chev b:nth-child(1){opacity:.3}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;white-space:nowrap}
+/* barre bille ››› */
+.bar{height:72px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 24px;font-weight:700;font-size:18px}
+.bille{width:76px;height:52px;border-radius:999px;display:grid;place-items:center;font:400 28px Anton}
+</style>
+</head>
+<body></body>
+<script>
+const $=(h)=>h;
+/* couches reprises de src/components/BurgerStack.tsx (base 240) */
+const wave=(y,a)=>`M14 ${y} q 13 ${-a} 26 0 t 26 0 t 26 0 t 26 0 t 26 0 t 26 0 t 26 0 t 30 0`;
+const S={
+top:[66,`<path d="M14 60C14 22 60 2 120 2s106 20 106 58q0 5-12 5H26q-12 0-12-5Z" class="bread"/><path d="M34 38C46 18 78 10 112 10" fill="none" stroke-width="7" stroke-linecap="round" class="breads"/>`+[[70,28],[100,18],[132,26],[162,20],[188,38],[116,40],[150,44],[86,46]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="2.4" transform="rotate(-24 ${x} ${y})" class="seed"/>`).join('')],
+bottom:[34,`<path d="M18 3h204q5 0 5 5c0 17-19 25-39 25H52C32 33 13 25 13 8q0-5 5-5Z" class="bread"/><path d="M20 8h200" stroke-width="5" stroke-linecap="round" class="breads"/>`],
+patty:[28,`<rect x="8" y="1" width="224" height="27" rx="13" class="patty"/>`+[[40,12],[72,19],[104,9],[138,17],[172,10],[204,18]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="3.5" class="pattyd"/>`).join('')],
+cheese:[11,`<path d="M10 1h220q4 0 1 5l-5 5h-30l-9 14q-4 5-8 0l-9-14H82l-8 9q-4 4-8 0l-9-9H14L9 6Q6 1 10 1Z" class="cheese"/>`],
+bacon:[13,`<path d="${wave(7,8)}" fill="none" stroke-width="10" stroke-linecap="round" class="baconS"/><path d="${wave(7,8)}" fill="none" stroke-width="2.5" stroke-linecap="round" class="baconL"/>`],
+salad:[15,`<path d="M8 7q10-9 22-3t24-2q12-5 25 2t27-2q13-5 26 2t26-2q13-5 25 2t26-1q16-3 22 6-4 12-16 8t-22 3q-12 6-25-1t-27 3q-13 6-26-1t-26 2q-13 6-26-1t-27 2q-14 4-23-3t-18 0Q2 13 8 7Z" class="salad"/>`],
+tomato:[14,`<rect x="24" y="1" width="94" height="13" rx="6.5" class="tomato"/><rect x="122" y="1" width="94" height="13" rx="6.5" class="tomato"/><path d="M40 7h60M138 7h60" stroke-width="2" stroke-dasharray="6 9" stroke-linecap="round" class="tomS"/>`],
+onion:[12,[58,100,142,184].map(x=>`<ellipse cx="${x}" cy="6" rx="26" ry="6" fill="none" stroke-width="4" class="onion"/>`).join('')],
+rings:[18,[62,120,178].map(x=>`<ellipse cx="${x}" cy="9" rx="30" ry="7" fill="none" stroke-width="8" class="ringS"/>`).join('')],
+sauce:[9,`<path d="${wave(5,9)}" fill="none" stroke-width="6" stroke-linecap="round" class="sauce"/>`],
+};
+const burger=(kinds,w,gap)=>`<div style="width:${w}px">`+kinds.map((k,i)=>`<svg width="${w}" height="${S[k][0]*w/240}" viewBox="0 0 240 ${S[k][0]}" style="margin-bottom:${gap}px;position:relative;z-index:${20-i}">${S[k][1]}</svg>`).join('')+`</div>`;
+const SPICY=["top","sauce","salad","tomato","bacon","cheese","patty","bottom"];
+const YANKEE=["top","sauce","rings","salad","tomato","cheese","patty","cheese","patty","bottom"];
+const status=(c)=>`<div class="status" style="color:${c}"><span>12:20</span><i></i></div>`;
+const tabs=`<div class="tabs"><span class="on">Accueil</span><span>Carte</span><span>Tournée</span><span>Stars</span><span>Compte</span></div>`;
+const chev=`<span class="chev"><b>›</b><b>›</b><b>›</b></span>`;
+const at=(x,y,inner,st='')=>`<div class="a" style="left:${x}px;top:${y}px;${st}">${inner}</div>`;
+
+/* ───────────── A · L'AFFICHE ───────────── */
+const homeA=`<div class="phone">
+ ${at(0,0,'',`width:390px;height:540px;background:var(--navy)`)}
+ ${status('var(--cream)')}
+ ${at(20,54,`<div style="color:var(--cream);font-weight:700;font-size:16px">Salut Inès</div><div style="color:var(--cream);opacity:.7;font-size:13px">Best-seller du jour</div>`)}
+ ${at(236,56,`<span class="pill" style="height:40px;padding:0 14px;border:1px solid var(--navy3);color:var(--cream);font-size:12px">01 47 29 15 72</span>`)}
+ ${at(-46,300,`<div class="d" style="font-size:218px;color:var(--navy2);white-space:nowrap">YANKEE</div>`)}
+ ${at(20,108,`<div class="s" style="font-size:34px;color:var(--mus);transform:rotate(-3deg)">Un max de</div>`)}
+ ${at(20,140,`<div class="d" style="font-size:132px;color:var(--cream)">Yankee</div>`)}
+ ${at(55,232,burger(YANKEE,280,1))}
+ ${at(284,228,`<div style="width:96px;height:96px;border-radius:50%;background:var(--mus);color:var(--navy);display:grid;place-items:center;text-align:center;transform:rotate(12deg)"><div><div style="font-weight:700;font-size:10px;letter-spacing:.14em">MENU</div><div class="d" style="font-size:30px">14,80€</div></div></div>`,'z-index:25')}
+ ${at(-12,507,`<div class="d" style="font-size:20px;color:#fff;background:var(--red);width:420px;height:46px;display:flex;align-items:center;justify-content:center;gap:12px;transform:rotate(-2.5deg);white-space:nowrap">Rush <i style="color:var(--mus);font-style:normal">✸</i> prochain retrait 12:45 <i style="color:var(--mus);font-style:normal">✸</i> 2 places</div>`,'z-index:3')}
+ ${at(34,573,'',`width:322px;height:100px;border-radius:22px;background:var(--cream2)`)}
+ ${at(26,579,'',`width:338px;height:102px;border-radius:22px;background:var(--cream2);border:1px solid var(--line)`)}
+ ${at(20,588,`<div style="width:350px;height:104px;border-radius:22px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:14px"><div style="width:84px">${burger(SPICY,84,0)}</div><div style="flex:1"><div style="font-size:13px;color:var(--ink2)">Mon habituel</div><div class="d" style="font-size:22px">Spicy Cancun</div><div style="font-size:13px;color:var(--ink2)">Menu · Coca zéro</div></div><span class="pill" style="width:64px;height:48px;background:var(--red);color:#fff;font:400 26px Anton">›››</span></div>`)}
+ ${at(20,704,`<div style="display:flex;align-items:baseline;gap:10px"><span class="d" style="font-size:52px;color:var(--navy)">58★</span><span style="font-size:14px;line-height:1.3"><b>Rookie</b><br>Plus qu'1 commande avant Yankee</span></div>`)}
+ ${tabs}
+</div>`;
+
+const chip=(t,on,x='')=>`<span class="pill" style="height:36px;padding:0 14px;font-size:13px;${on===2?'background:var(--red);color:#fff;border:1px solid var(--red)':on?'background:var(--navy);color:#fff;border:1px solid var(--navy)':'border:1px solid var(--line);color:var(--ink)'};${x}">${t}</span>`;
+const compA=`<div class="phone">
+ ${at(0,0,'',`width:390px;height:520px;background:var(--navy)`)}
+ ${status('var(--cream)')}
+ ${at(-30,40,`<div class="d" style="font-size:212px;color:var(--navy2);line-height:.98">SPICY<br>CANCUN</div>`,'white-space:nowrap')}
+ ${at(20,56,`<span class="pill" style="width:44px;height:44px;border:1px solid var(--navy3);color:var(--cream);font-size:22px">‹</span>`)}
+ ${at(300,64,`<span class="pill" style="height:30px;padding:0 14px;background:var(--red);color:#fff;font-size:12px">Épicé</span>`)}
+ ${at(62,106,burger(SPICY,266,22))}
+ ${at(0,486,'',`width:390px;height:358px;background:var(--cream);border-radius:36px 36px 0 0`)}
+ ${at(22,508,`<div style="display:flex;justify-content:space-between;width:346px;align-items:flex-end"><div class="d" style="font-size:38px;color:var(--navy)">Spicy Cancun</div><div class="d" style="font-size:38px;color:var(--red)">13,40€</div></div>`)}
+ ${at(22,562,`<div style="display:flex;gap:6px">${chip('SANS OIGNONS +',2)}${chip('Sauce algérienne ×')}${chip('Salade ×')}${chip('Tomate ×')}</div>`)}
+ ${at(22,610,'',`width:346px;height:1px;background:var(--line)`)}
+ ${at(22,624,`<div style="display:flex;gap:6px">${chip('Seul 9,50 €')}${chip('Menu +3,90 €',1)}${chip('Double +3,40 €')}</div>`)}
+ ${at(22,672,'',`width:346px;height:1px;background:var(--line)`)}
+ ${at(22,686,`<div style="display:flex;gap:6px">${chip('Coca-Cola')}${chip('Coca zéro',1)}${chip('Fanta')}${chip('Ice Tea')}${chip('Oasis')}</div>`)}
+ ${at(14,750,`<div style="display:flex;gap:10px;align-items:center"><span class="pill" style="height:72px;width:96px;background:var(--cream2);font-size:18px;gap:14px"><span>−</span>1<span>+</span></span><div class="bar" style="width:256px;background:var(--red);color:#fff;padding-left:20px;font-size:17px">Ajouter · 13,40 €<span class="bille" style="background:var(--cream);color:var(--red);width:68px">›››</span></div></div>`)}
+</div>`;
+
+const ring=(pct,label,sub,c)=>{const r=31,C=2*Math.PI*r;return `<div style="position:relative;width:76px;height:76px"><svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--navy3)" stroke-width="8"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 38 38)"/></svg><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1"><div><div class="d" style="font-size:24px">${label}</div><div style="font-size:10px;font-weight:700">${sub}</div></div></div></div>`};
+const ln=(t,s,mod)=>`<div style="margin-top:8px"><div style="font-size:22px;font-weight:700;line-height:1.15">${t}</div>${s?`<div style="font-size:16px;opacity:.75">${s}</div>`:''}${mod?`<div style="display:inline-block;margin-top:4px;background:var(--red);color:#fff;font-size:21px;font-weight:700;padding:2px 10px;border-radius:6px">${mod}</div>`:''}</div>`;
+const tA=(o)=>`<div style="border-radius:12px;overflow:hidden;background:var(--navy2);margin-bottom:12px;${o.glow?'box-shadow:0 0 0 4px var(--red)':''}">${o.band?`<div style="background:${o.bc};color:${o.fc||'#fff'};font-weight:700;font-size:15px;padding:6px 14px">${o.band}</div>`:''}<div style="padding:12px 14px 14px;background:${o.wash||'transparent'}"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="d" style="font-size:82px;line-height:.92">${o.code}</div><div style="font-size:16px;font-weight:700"><span style="color:var(--mus)">${o.time}</span> · ${o.name}</div></div>${o.ring}</div>${o.lines}<div style="margin-top:12px;height:52px;border-radius:999px;background:var(--cream);color:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;font-weight:700;font-size:16px">${o.act}<span class="pill" style="width:58px;height:38px;background:var(--navy);color:var(--cream);font:400 22px Anton">›››</span></div></div></div>`;
+const colA=(x,t,n,body,hl)=>at(x,112,`<div style="width:320px"><div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px solid ${hl||'var(--navy3)'};padding-bottom:6px;margin-bottom:12px"><span style="font-size:19px;font-weight:700">${t}</span><span class="d" style="font-size:36px">${n}</span></div>${body}</div>`);
+const load=(t,v,c)=>`<div style="width:104px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700"><span style="color:var(--mus)">${t}</span><span>${v}/8</span></div><div style="height:8px;border-radius:9px;background:var(--navy3);margin-top:5px"><div style="height:8px;border-radius:9px;width:${v/8*100}%;background:${c}"></div></div></div>`;
+const rail=`<div class="a" style="left:0;top:0;width:88px;height:900px;background:var(--navy2);text-align:center;font-size:11px;font-weight:700;padding-top:22px"><div style="margin:0 auto 30px;width:40px;height:40px;border-radius:50%;background:var(--red)"></div><div style="margin:0 12px;padding:14px 0;border-radius:12px;background:var(--cream);color:var(--navy)">Cuisine</div><div style="margin:8px 12px;padding:14px 0;opacity:.7">Comptoir</div></div>`;
+const kitA=`<div class="kit">${rail}
+ ${at(108,22,`<div class="d" style="font-size:60px">12:20</div>`)}
+ ${at(290,32,`<div style="display:flex;gap:26px">${load('12:15',8,'var(--red)')}${load('12:30',8,'var(--red)')}${load('12:45',6,'var(--orange)')}${load('13:00',4,'var(--green)')}${load('13:15',3,'var(--green)')}${load('13:30',2,'var(--green)')}</div>`)}
+ ${at(1180,28,`<span class="pill" style="height:52px;padding:0 22px;border:2px solid var(--cream);font-size:16px">Comptoir · 1 prête</span>`)}
+ ${colA(108,'Programmées',2,
+   tA({code:'Y-50',time:'12:45',name:'Nora V.',ring:ring(.2,'25','MIN','var(--cream)'),lines:ln('1× Chicken Spicy · Menu','Oasis tropical'),act:'Passer à lancer'})+
+   tA({code:'Y-51',time:'12:45',name:'Bastien R. · Livraison',ring:ring(.2,'25','MIN','var(--cream)'),lines:ln('1× Giant · Menu','Coca-Cola')+ln('1× Crousty · Menu','Ice Tea pêche'),act:'Passer à lancer'}))}
+ ${colA(440,'À lancer',2,
+   tA({code:'Y-48',time:'12:30',name:'Thomas B.',glow:1,band:'ARRIVE MAINTENANT · Titre-resto',bc:'var(--red)',ring:ring(.75,'10','MIN','var(--mus)'),lines:ln('1× Yankee · Menu','Coca-Cola')+ln('1× Wings ou Tenders'),act:'Lancer'})+
+   tA({code:'Y-47',time:'12:30',name:'Lina B.',ring:ring(.75,'10','MIN','var(--mus)'),lines:ln('1× Frenchy · Menu','Coca-Cola zéro','SANS CHAMPIGNONS'),act:'Lancer'}),'var(--mus)')}
+ ${colA(772,'En préparation',2,
+   tA({code:'Y-44',time:'12:15',name:'Mehdi K.',band:'EN RETARD · +5 min · Titre-resto',bc:'var(--red)',wash:'rgba(227,38,46,.28)',ring:ring(1,'+5','MIN','var(--red)'),lines:ln('1× Manhattan · Menu','Coca-Cola')+ln('1× Mex Box'),act:'Prête'})+
+   tA({code:'Y-46',time:'12:30',name:'Julien M.',ring:ring(.4,'10','MIN','var(--cream)'),lines:ln('1× BBQ Chili · Menu','Fanta orange')+ln('1× Tiramisu'),act:'Prête'}))}
+ ${colA(1104,'Prêtes',1,
+   tA({code:'Y-45',time:'12:15',name:'Sarah L.',band:'NON RETIRÉE DEPUIS 12 MIN',bc:'var(--mus)',fc:'var(--navy)',wash:'rgba(244,183,64,.14)',ring:ring(1,'12','MIN','var(--mus)'),lines:ln('1× Veggie · Menu','Eau minérale'),act:'Au comptoir'}),'var(--green)')}
+</div>`;
+
+/* ───────────── B · LE BON ───────────── */
+const teeth=(c,up)=>`<svg width="390" height="12" viewBox="0 0 390 12" preserveAspectRatio="none"><path d="${'M0 '+(up?12:0)+Array.from({length:26},(_,i)=>` L${i*15+7.5} ${up?0:12} L${(i+1)*15} ${up?12:0}`).join('')}Z" fill="${c}"/></svg>`;
+const dots=(x,y,w,c)=>at(x,y,'',`width:${w}px;border-top:3px dotted ${c}`);
+const row=(y,name,price,sub,kinds,w)=>`${at(20,y,'',`width:370px;height:1px;background:var(--navy);opacity:.25`)}${at(20,y+14,`<div class="d" style="font-size:44px;color:var(--navy)">${name}</div><div style="display:flex;gap:10px;align-items:baseline;margin-top:6px"><span class="d" style="font-size:26px;color:var(--red)">${price}</span><span style="font-size:13px;color:var(--ink2)">${sub}</span></div>`)}${at(284,y+8,burger(kinds,w,0))}`;
+const homeB=`<div class="phone">
+ ${at(0,0,'',`width:390px;height:386px;background:var(--navy)`)}
+ ${status('var(--cream)')}
+ ${at(20,56,`<div style="color:var(--cream);font-weight:700;font-size:16px">Salut Inès</div>`)}
+ ${at(236,50,`<span class="pill" style="height:40px;padding:0 14px;border:1px solid var(--navy3);color:var(--cream);font-size:12px">01 47 29 15 72</span>`)}
+ ${at(20,102,`<div style="color:var(--cream);font-size:14px">Rush du midi · prochain retrait garanti</div>`)}
+ ${at(18,124,`<div class="d" style="font-size:158px;color:var(--mus);letter-spacing:-.01em">12:45</div>`)}
+ ${at(20,274,`<div style="display:flex;gap:10px;align-items:center;color:var(--cream)"><span class="s" style="font-size:34px;transform:rotate(-3deg)">Zéro file.</span><span style="font-size:13px;opacity:.8">2 places · 12:30 complet</span></div>`)}
+ ${dots(20,324,350,'var(--navy3)')}
+ ${at(20,338,`<div style="display:flex;gap:6px;color:var(--cream);font-size:13px;align-items:center"><b style="color:var(--mus)">58 ★</b><span style="letter-spacing:5px;font-size:18px;color:var(--mus)">●●●●○</span><span>plus qu'1 avant Yankee</span></div>`)}
+ ${at(0,386,teeth('var(--navy)',false))}
+ ${at(20,412,`<div style="display:flex;gap:14px;align-items:center"><div style="width:88px">${burger(SPICY,88,1)}</div><div><div style="font-size:13px;color:var(--ink2)">Mon habituel · menu · Coca zéro</div><div class="d" style="font-size:30px;color:var(--navy)">Spicy Cancun</div></div></div>`)}
+ ${at(20,490,`<div class="bar" style="width:350px;background:var(--red);color:#fff">Reprendre pour 12:45<span class="bille" style="background:var(--cream);color:var(--red)">13,40€</span></div>`,'')}
+ ${row(578,'Yankee','10,90€','menu 14,80 €',YANKEE,118)}
+ ${row(692,'M4','13,80€','Giant + Biggy',["top","salad","cheese","patty","bottom"],130)}
+ ${tabs}
+</div>`;
+
+const KY={top:100,sauce:182,salad:216,tomato:252,onion:288,bacon:324,cheese:358,patty:392,bottom:434};
+const layerAt=(k,y,x,w)=>at(x,y,`<svg width="${w}" height="${S[k][0]*w/240}" viewBox="0 0 240 ${S[k][0]}">${S[k][1]}</svg>`);
+const tag=(y,t,off)=>`${at(14,y,`<span style="display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;background:${off?'var(--red)':'#fff'};color:${off?'#fff':'var(--ink)'};border:4px solid #fff;border-radius:10px;font-size:13px;font-weight:700;box-sizing:content-box;transform:rotate(${off?-6:0}deg)">${t}<span style="opacity:.6">${off?'+':'×'}</span></span>`)}`;
+const lead=(y,x1,x2)=>dots(x1,y,x2-x1,'var(--navy3)');
+const vp=(t,s,on)=>`<div style="flex:1;height:52px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:700;line-height:1.2;${on?'background:var(--navy);color:#fff':'background:var(--cream2)'}">${t}<span style="font-size:11px;opacity:.75;font-weight:500">${s}</span></div>`;
+const compB=`<div class="phone">
+ ${status('var(--ink)')}
+ ${at(20,52,`<span class="pill" style="width:44px;height:44px;border:1px solid var(--navy);font-size:22px">‹</span>`)}
+ ${at(80,48,`<div class="d" style="font-size:28px;color:var(--navy);line-height:1.05">Spicy<br>Cancun</div>`)}
+ ${at(262,54,`<div class="d" style="font-size:36px;color:var(--red)">13,40€</div>`)}
+ ${at(184,120,'',`width:2px;height:372px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px);left:293px`)}
+ ${lead(124,128,196)}${lead(186,148,196)}${lead(224,104,196)}${lead(260,108,196)}${lead(330,150,196)}${lead(364,134,196)}${lead(404,148,196)}${lead(450,104,196)}
+ ${layerAt('top',KY.top,184,230)}${layerAt('sauce',KY.sauce,184,230)}${layerAt('salad',KY.salad,184,230)}${layerAt('tomato',KY.tomato,184,230)}${layerAt('bacon',KY.bacon-4,184,230)}${layerAt('cheese',KY.cheese,184,230)}${layerAt('patty',KY.patty,184,230)}${layerAt('bottom',KY.bottom,184,230)}
+ <div class="a" style="left:116px;top:282px;transform:rotate(-10deg);opacity:.45"><svg width="92" height="12" viewBox="40 0 168 12" preserveAspectRatio="none">${S.onion[1]}</svg></div>
+ ${tag(105,'Pain brioché',0).replace('×','')}${tag(167,'Sauce algérienne')}${tag(205,'Salade')}${tag(241,'Tomate')}${tag(277,'SANS oignons',1)}${tag(311,'Bacon de veau')}${tag(345,'Cheddar épicé')}${tag(385,'Steak haché frais').replace('×','')}${tag(431,'Pain').replace('×','')}
+ ${at(20,500,'',`width:350px;height:1px;background:var(--line)`)}
+ ${at(20,512,`<div style="display:flex;gap:8px;width:350px">${vp('Seul','9,50 €')}${vp('Menu','+3,90 € frites + boisson',1)}</div>`)}
+ ${at(20,572,`<div style="display:flex;gap:8px;width:350px">${vp('Simple','1 steak',1)}${vp('Double','2 steaks · +3,40 €')}</div>`)}
+ ${at(20,636,`<div style="display:flex;gap:6px">${chip('Coca-Cola')}${chip('Coca zéro',1)}${chip('Fanta')}${chip('Ice Tea')}${chip('Oasis')}</div>`)}
+ ${at(0,688,teeth('var(--navy)',true))}
+ ${at(0,700,'',`width:390px;height:144px;background:var(--navy)`)}
+ ${at(20,710,`<div style="display:flex;justify-content:space-between;width:350px;color:var(--cream);font-size:14px;align-items:center"><span>1 × Spicy Cancun menu · <b style="color:var(--mus)">sans oignons</b></span><span style="display:flex;gap:14px;font-size:20px"><span>−</span>1<span>+</span></span></div>`)}
+ ${dots(20,742,350,'var(--navy3)')}
+ ${at(20,756,`<div class="bar" style="width:350px;background:var(--red);color:#fff">Ajouter au bon<span class="bille" style="background:var(--cream);color:var(--red);width:96px">13,40€</span></div>`)}
+</div>`;
+
+const lnB=(t,s,mod)=>`<div style="padding:8px 0;border-top:1px dashed #b9ad97"><div style="font-size:23px;font-weight:700;line-height:1.15">${t}</div>${s?`<div style="font-size:16px;color:var(--ink2)">${s}</div>`:''}${mod?`<div style="display:inline-block;margin-top:4px;background:var(--red);color:#fff;font-size:22px;font-weight:700;padding:2px 10px">${mod}</div>`:''}</div>`;
+const bon=(o,w)=>`<div style="width:${w}px;margin-bottom:14px;transform:rotate(${o.rot||0}deg);color:var(--ink)">${o.band?`<div style="background:${o.bc};color:${o.fc||'#fff'};font-weight:700;font-size:16px;padding:7px 16px">${o.band}</div>`:''}<div style="background:var(--cream);padding:10px 16px 12px"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div class="d" style="font-size:78px;color:var(--navy)">${o.code}</div><div style="text-align:right"><div class="d" style="font-size:36px;color:${o.tc||'var(--navy)'}">${o.time}</div><div style="font-size:15px;font-weight:700">${o.timer}</div></div></div><div style="font-size:16px;font-weight:700;margin:2px 0 8px">${o.name}</div>${o.lines}<div style="height:52px;margin-top:6px;background:var(--navy);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:700;font-size:17px">${o.act}<span style="font:400 26px Anton">›››</span></div></div><div style="margin-top:-1px"><svg width="${w}" height="10" viewBox="0 0 ${w} 10"><path d="${'M0 0'+Array.from({length:Math.round(w/16)},(_,i)=>` L${(i+.5)*w/Math.round(w/16)} 10 L${(i+1)*w/Math.round(w/16)} 0`).join('')}Z" fill="#F7F0E4"/></svg></div></div>`;
+const head=(x,w,t,n,c)=>at(x,138,`<div style="width:${w}px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:19px;font-weight:700;color:${c||'var(--cream)'}">${t}</span><span class="d" style="font-size:34px;color:${c||'var(--cream)'}">${n}</span></div><div style="width:${w}px;height:10px;border-radius:9px;background:${c||'var(--navy3)'};margin-top:4px"></div>`);
+const slotB=(t,v,c,now)=>`<div style="width:118px;text-align:center"><div style="height:56px;display:flex;align-items:flex-end;justify-content:center;gap:3px">${Array.from({length:8},(_,i)=>`<i style="width:9px;height:${i<v?56:14}px;background:${i<v?c:'var(--navy3)'};border-radius:2px"></i>`).join('')}</div><div class="d" style="font-size:24px;margin-top:6px;color:${now?'var(--mus)':'var(--cream)'}">${t}</div></div>`;
+const mini=(code,time,sub)=>`<div style="width:224px;border-bottom:1px solid var(--navy3);padding:12px 0"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="d" style="font-size:50px">${code}</span><span class="d" style="font-size:28px;color:var(--mus)">${time}</span></div><div style="font-size:17px;font-weight:700;line-height:1.35">${sub}</div></div>`;
+const kitB=`<div class="kit">${rail}
+ ${at(108,24,`<div class="d" style="font-size:60px">12:20</div><div style="font-size:14px;opacity:.7">Cuisine · au passe</div>`)}
+ ${at(330,14,`<div style="display:flex;gap:12px">${slotB('12:15',8,'var(--red)')}${slotB('12:30',8,'var(--red)',1)}${slotB('12:45',6,'var(--orange)')}${slotB('13:00',4,'var(--green)')}${slotB('13:15',3,'var(--green)')}${slotB('13:30',2,'var(--green)')}</div>`)}
+ ${at(1182,34,`<span class="pill" style="height:52px;padding:0 22px;border:2px solid var(--cream);font-size:16px">Comptoir · 1 prête</span>`)}
+ ${head(108,224,'Programmées',2)}
+ ${at(108,190,mini('Y-50','12:45','1× Chicken Spicy menu')+mini('Y-51','12:45','1× Giant menu<br>1× Crousty menu<br><span style="color:var(--mus)">Livraison</span>')+`<div style="width:224px;font-size:14px;opacity:.65;margin-top:14px">Lancement auto 10 min avant le créneau</div>`)}
+ ${head(354,420,'À lancer',2,'var(--mus)')}
+ ${at(354,196,bon({code:'Y-48',time:'12:30',timer:'dans 10 min',name:'Thomas B. · Titre-resto',band:'ARRIVE MAINTENANT',bc:'var(--red)',rot:-1,lines:lnB('1× Yankee · Menu','Coca-Cola')+lnB('1× Wings ou Tenders'),act:'Lancer'},420)+bon({code:'Y-47',time:'12:30',timer:'dans 10 min',name:'Lina B.',lines:lnB('1× Frenchy · Menu','Coca-Cola zéro','SANS CHAMPIGNONS'),act:'Lancer'},420))}
+ ${head(796,420,'En préparation',2)}
+ ${at(796,196,bon({code:'Y-44',time:'12:15',tc:'var(--red)',timer:'en cuisine 11 min',name:'Mehdi K. · Titre-resto',band:'EN RETARD · +5 MIN',bc:'var(--red)',lines:lnB('1× Manhattan · Menu','Coca-Cola')+lnB('1× Mex Box'),act:'Prête'},420)+bon({code:'Y-46',time:'12:30',timer:'en cuisine 5 min',name:'Julien M.',lines:lnB('1× BBQ Chili · Menu','Fanta orange')+lnB('1× Tiramisu'),act:'Prête'},420))}
+ ${head(1238,184,'Prêtes',1,'var(--green)')}
+ ${at(1238,196,`<div style="width:184px;background:var(--mus);color:var(--navy);padding:16px 10px 14px;text-align:center"><div class="d" style="font-size:76px">Y-45</div><div style="font-size:17px;font-weight:700">Sarah L.</div><div style="margin-top:10px;border-top:2px dashed var(--navy);padding-top:10px;font-size:15px;font-weight:700">non retirée<br><span class="d" style="font-size:40px">12 min</span></div></div>`)}
+</div>`;
+
+const fig=(cap,html)=>`<div><div class="cap">${cap}</div>${html}</div>`;
+const board=(t,sub,h,c,k)=>`<h2 class="board">${t}</h2><p class="sub">${sub}</p><div class="row">${fig('Accueil · /',h)}${fig('Composer · /produit/spicy-cancun',c)}</div>${fig('Écran cuisine · /cuisine (1440 × 900)',k)}`;
+const d=new URLSearchParams(location.search).get('d')||'a';
+document.body.innerHTML= d==='a'
+ ? board("Direction A · L'Affiche","Un héros par écran : le produit. Axe central, superpositions, mots géants coupés aux bords.",homeA,compA,kitA)
+ : board("Direction B · Le Bon","Un héros par écran : l'heure et la commande. Colonne à gauche, filets, pointillés, bords dentelés.",homeB,compB,kitB);
+</script>
+</html>
